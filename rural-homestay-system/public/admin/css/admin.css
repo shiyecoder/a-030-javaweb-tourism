@@ -1,0 +1,51 @@
+/* 后台样式 */
+.admin-layout { display:flex; min-height:100vh; }
+.admin-sidebar {
+  width: 220px; background: #1e3a5f; color: #d6e0ec; padding: 0;
+  display:flex; flex-direction:column;
+}
+.admin-sidebar .logo { padding: 18px 16px; font-size: 17px; font-weight:600; color:#fff; border-bottom:1px solid rgba(255,255,255,.08); letter-spacing: 1px;}
+.admin-sidebar .logo i { color: #3fa372; margin-right:6px; }
+.admin-sidebar .menu { list-style:none; padding: 6px 0; margin:0; flex:1; overflow:auto;}
+.admin-sidebar .menu li { padding:0; }
+.admin-sidebar .menu a { display:flex; align-items:center; padding: 11px 18px; color:#d6e0ec; font-size:14px; border-left: 3px solid transparent; }
+.admin-sidebar .menu a i { margin-right:8px; width:16px; text-align:center;}
+.admin-sidebar .menu a:hover, .admin-sidebar .menu a.active { background: rgba(255,255,255,.06); color:#fff; border-left-color: #3fa372;}
+.admin-sidebar .menu .group-title { padding: 12px 18px 6px; font-size: 12px; color: #6b8db5; text-transform: uppercase; letter-spacing:1px;}
+.admin-sidebar .submenu { list-style:none; padding:0; margin:0; }
+
+.admin-main { flex:1; display:flex; flex-direction:column; min-width:0; background: var(--color-bg);}
+.admin-header { background:#fff; padding: 0 22px; height:54px; display:flex; align-items:center; justify-content:space-between; box-shadow: 0 1px 3px rgba(0,0,0,.04);}
+.admin-header .breadcrumb { color: var(--color-text-light); font-size:14px; }
+.admin-header .user-area { display:flex; align-items:center; gap:10px; }
+.admin-header .user-area img { width:32px; height:32px; border-radius:50%; object-fit:cover; border:1px solid var(--color-border); }
+.admin-header .user-area .username { font-size:14px; color: var(--color-text); }
+.admin-header .user-area button { background:none; border:1px solid var(--color-border); color:var(--color-text-light); padding:4px 10px; border-radius:4px; cursor:pointer; font-size:12px;}
+
+.admin-content { padding: 18px; flex:1; overflow:auto; }
+
+/* 首页统计卡片 */
+.stat-cards { display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; margin-bottom: 14px;}
+.stat-card { background:#fff; border-radius: var(--radius); padding:14px 18px; box-shadow: var(--shadow-sm); border-left:3px solid var(--color-primary);}
+.stat-card.green { border-left-color: var(--color-accent); }
+.stat-card.blue { border-left-color: var(--color-info); }
+.stat-card.warn { border-left-color: var(--color-warning);}
+.stat-card .label { color: var(--color-text-light); font-size:13px;}
+.stat-card .value { font-size: 24px; font-weight: 700; color: var(--color-primary); margin-top:4px;}
+
+/* 图表网格（首页一屏显示）*/
+.chart-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;}
+.chart-box { background:#fff; border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow-sm); }
+.chart-box h4 { margin: 0 0 8px; color: var(--color-primary); font-size:14px; }
+.chart-box .chart { width: 100%; height: 240px; }
+@media (max-width: 1100px) {
+  .chart-grid { grid-template-columns: repeat(2,1fr);}
+  .stat-cards { grid-template-columns: repeat(2,1fr);}
+}
+
+/* 树（角色分配菜单）*/
+.tree { padding-left: 0; list-style:none; }
+.tree li { padding: 4px 0; }
+.tree ul { list-style:none; padding-left: 22px; }
+.tree label { cursor: pointer; user-select:none; }
+.tree label input { margin-right: 4px; }

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><title>民宿管理</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar"><div class="logo"><i class="bi bi-house-heart-fill"></i>民宿管理后台</div><ul class="menu"></ul></aside>
+  <div class="admin-main">
+    <header class="admin-header"><div class="breadcrumb">业务管理 / 民宿管理</div><div class="user-area"></div></header>
+    <main class="admin-content">
+      <div class="card-box">
+        <form class="search-bar" id="bar">
+          <input class="form-control" name="keyword" placeholder="民宿名称">
+          <input class="form-control" name="address" placeholder="地址">
+          <button class="btn btn-primary" type="submit">搜索</button>
+          <button class="btn btn-success" type="button" onclick="openAdd()"><i class="bi bi-plus"></i> 新增民宿</button>
+        </form>
+        <table class="data-table" id="tbl"></table>
+        <div class="pagination" id="pager"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-mask" id="modal">
+  <div class="modal-box">
+    <div class="modal-header"><h3 id="mtitle">新增民宿</h3><button class="close" onclick="closeModal('modal')">&times;</button></div>
+    <form id="form">
+      <div class="modal-body">
+        <input type="hidden" id="fId">
+        <div class="form-row"><label>名称*</label><input class="form-control" id="fName" required></div>
+        <div class="form-row"><label>地址*</label><input class="form-control" id="fAddress" required></div>
+        <div class="form-row"><label>电话*</label><input class="form-control" id="fPhone" required></div>
+        <div class="form-row"><label>简介</label><textarea class="form-control" id="fIntro" rows="3"></textarea></div>
+        <div class="form-row"><label>评分</label><input class="form-control" id="fScore" type="number" step="0.1" value="5"></div>
+        <div class="form-row"><label>主图</label><div id="fPic"></div></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" onclick="closeModal('modal')">取消</button>
+        <button class="btn btn-primary" type="submit">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/list.js"></script>
+<script>
+renderAdminLayout('homestay.html');
+let picUrl = '';
+const ctrl = new ListController({
+  url: '/api/homestays', searchFormId: 'bar', tableId: 'tbl', pagerId: 'pager',
+  columns: [
+    { title:'ID', key:'homestay_id' },
+    { title:'主图', render: r => r.pic_url ? `<img class="thumb" src="${r.pic_url}">` : '-' },
+    { title:'名称', key:'name' },
+    { title:'地址', key:'address' },
+    { title:'电话', key:'phone' },
+    { title:'评分', key:'score' },
+    { title:'创建时间', key:'create_time' },
+    { title:'操作', render: r => `
+      <button class="btn btn-sm btn-default" onclick='openEdit(${JSON.stringify(r)})'>编辑</button>
+      <button class="btn btn-sm btn-danger" onclick="del(${r.homestay_id})">删除</button>` }
+  ]
+});
+ctrl.bind();
+
+function openAdd() {
+  document.getElementById('mtitle').textContent = '新增民宿';
+  document.getElementById('form').reset();
+  document.getElementById('fId').value = '';
+  picUrl = '';
+  mountUploader('#fPic', { value:'', onChange: u => picUrl = u });
+  openModal('modal');
+}
+function openEdit(r) {
+  document.getElementById('mtitle').textContent = '编辑民宿';
+  document.getElementById('fId').value = r.homestay_id;
+  document.getElementById('fName').value = r.name;
+  document.getElementById('fAddress').value = r.address;
+  document.getElementById('fPhone').value = r.phone;
+  document.getElementById('fIntro').value = r.intro||'';
+  document.getElementById('fScore').value = r.score;
+  picUrl = r.pic_url||'';
+  mountUploader('#fPic', { value: picUrl, onChange: u => picUrl = u });
+  openModal('modal');
+}
+async function del(id) {
+  if (!confirm('确定删除该民宿？相关房间也会被删除')) return;
+  try { await request('/api/homestays/'+id, { method:'DELETE'}); toast('已删除'); ctrl.load(ctrl.page); } catch(e){}
+}
+document.getElementById('form').onsubmit = async e => {
+  e.preventDefault();
+  const id = document.getElementById('fId').value;
+  const body = {
+    name: document.getElementById('fName').value,
+    address: document.getElementById('fAddress').value,
+    phone: document.getElementById('fPhone').value,
+    intro: document.getElementById('fIntro').value,
+    score: parseFloat(document.getElementById('fScore').value)||5,
+    pic_url: picUrl
+  };
+  try {
+    if (id) await request('/api/homestays/'+id, { method:'PUT', body });
+    else await request('/api/homestays', { method:'POST', body });
+    toast('保存成功'); closeModal('modal'); ctrl.load(ctrl.page);
+  } catch(e){}
+};
+</script>
+</body>
+</html>

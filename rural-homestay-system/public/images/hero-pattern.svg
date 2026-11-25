@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" fill="none">
+  <!-- 山脉剪影 -->
+  <path d="M0,420 L90,340 L170,380 L260,310 L350,360 L440,290 L540,340 L640,300 L740,340 L800,320 L800,540 L0,540 Z" fill="#fff" opacity="0.18"/>
+  <path d="M0,470 L120,400 L240,440 L360,380 L500,420 L640,380 L800,410 L800,540 L0,540 Z" fill="#fff" opacity="0.12"/>
+  <!-- 太阳/月亮 -->
+  <circle cx="640" cy="140" r="56" fill="#fff" opacity="0.22"/>
+  <circle cx="640" cy="140" r="40" fill="#fff" opacity="0.35"/>
+  <!-- 木屋 -->
+  <g transform="translate(380,360)" opacity="0.45">
+    <polygon points="-30,0 0,-32 30,0" fill="#fff"/>
+    <rect x="-22" y="0" width="44" height="32" fill="#fff"/>
+  </g>
+  <g transform="translate(520,380)" opacity="0.4">
+    <polygon points="-22,0 0,-22 22,0" fill="#fff"/>
+    <rect x="-16" y="0" width="32" height="22" fill="#fff"/>
+  </g>
+  <!-- 装饰圆 -->
+  <circle cx="120" cy="180" r="80" fill="#fff" opacity="0.05"/>
+  <circle cx="700" cy="380" r="120" fill="#fff" opacity="0.06"/>
+  <!-- 树 -->
+  <g opacity="0.35">
+    <ellipse cx="60" cy="430" rx="22" ry="34" fill="#fff"/>
+    <ellipse cx="200" cy="450" rx="18" ry="28" fill="#fff"/>
+    <ellipse cx="730" cy="445" rx="20" ry="30" fill="#fff"/>
+  </g>
+</svg>

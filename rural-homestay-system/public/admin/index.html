@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>工作台 - 后台管理</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="css/admin.css">
+<style>
+  .welcome-banner {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2e7d57 100%);
+    color: #fff; padding: 24px 28px; border-radius: 8px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 14px rgba(30,58,95,0.18);
+    position: relative; overflow: hidden;
+  }
+  .welcome-banner::after {
+    content:''; position:absolute; right:-60px; top:-60px; width:220px; height:220px;
+    background: radial-gradient(circle, rgba(255,255,255,.12) 0%, transparent 70%); border-radius:50%;
+  }
+  .welcome-banner .greet { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .welcome-banner .sub { font-size: 13px; opacity: .85; }
+  .welcome-banner .role-badge {
+    background: rgba(255,255,255,.18); padding: 6px 14px; border-radius: 20px;
+    font-size: 13px; backdrop-filter: blur(6px);
+  }
+
+  /* 简约表格(用于工作台) */
+  .mini-table { width:100%; border-collapse: collapse; font-size: 13px; }
+  .mini-table th { background:#f0f4f8; padding:10px 12px; text-align:left; color:#2c3e50; font-weight:600; border-bottom: 1px solid #e1e8ed; }
+  .mini-table td { padding: 10px 12px; border-bottom: 1px solid #f0f3f6; }
+  .mini-table tr:hover td { background: #fafbfc; }
+
+  .panel-title {
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom: 14px;
+  }
+  .panel-title h3 { margin:0; font-size:15px; color: var(--color-primary); }
+  .panel-title h3 i { margin-right:6px; color: var(--color-accent); }
+  .panel-title a { font-size:12px; color: var(--color-text-light); }
+
+  .quick-actions { display:grid; grid-template-columns: repeat(4,1fr); gap:14px; }
+  .quick-actions a {
+    background:#fff; padding:18px; border-radius:8px; text-align:center;
+    box-shadow: var(--shadow-sm); transition: all .2s; color: var(--color-text);
+    text-decoration: none; border: 1px solid transparent;
+  }
+  .quick-actions a:hover { transform: translateY(-2px); border-color: var(--color-accent); box-shadow: var(--shadow-md); }
+  .quick-actions i { font-size: 28px; color: var(--color-primary); display:block; margin-bottom:8px; }
+  .quick-actions span { font-size: 13px; }
+
+  .two-col { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media(max-width:1100px){ .two-col, .quick-actions { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="logo"><i class="bi bi-house-heart-fill"></i>民宿管理后台</div>
+    <ul class="menu"></ul>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-header">
+      <div class="breadcrumb">工作台</div>
+      <div class="user-area"></div>
+    </header>
+    <main class="admin-content" id="root"></main>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="js/admin.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+const STATUS_NAME = { pending:'待确认', confirmed:'已确认', checked_in:'已入住', checked_out:'已离店', cancelled:'已取消'};
+const COLOR = ['#1e3a5f','#2e7d57','#2c5282','#3fa372','#c19400','#6b7c93','#5a8dc6'];
+
+renderAdminLayout('index.html');
+
+const u = getUser();
+const role = u && u.role_code;
+const greetHour = new Date().getHours();
+const greet = greetHour < 6 ? '凌晨好' : greetHour < 11 ? '早上好' : greetHour < 13 ? '中午好' : greetHour < 18 ? '下午好' : '晚上好';
+
+const ROLE_DESC = {
+  superadmin: { title: '超级管理员', desc: '拥有系统最高权限，可查看全维度运营数据' },
+  admin:      { title: '运营管理员', desc: '负责民宿、房间、订单与评价的日常运营' },
+  staff:      { title: '前台员工',  desc: '处理待确认订单与今日入离店登记' }
+};
+
+const roleInfo = ROLE_DESC[role] || { title:'用户', desc:'' };
+const banner = `
+  <div class="welcome-banner">
+    <div>
+      <div class="greet">${greet}，${u.real_name||u.username} 👋</div>
+      <div class="sub">${roleInfo.desc}</div>
+    </div>
+    <div class="role-badge"><i class="bi bi-shield-check"></i> ${roleInfo.title}</div>
+  </div>`;
+
+if (role === 'superadmin')      renderSuperAdmin();
+else if (role === 'admin')      renderAdmin();
+else if (role === 'staff')      renderStaff();
+else document.getElementById('root').innerHTML = banner + '<div class="card-box empty">您的角色暂无工作台</div>';
+
+/* ========== 超级管理员：系统全景 ========== */
+async function renderSuperAdmin() {
+  document.getElementById('root').innerHTML = banner + `
+    <div class="stat-cards">
+      <div class="stat-card"><div class="label"><i class="bi bi-people"></i> 总用户</div><div class="value" id="cUser">0</div></div>
+      <div class="stat-card green"><div class="label"><i class="bi bi-house"></i> 民宿总数</div><div class="value" id="cHome">0</div></div>
+      <div class="stat-card blue"><div class="label"><i class="bi bi-receipt"></i> 订单总数</div><div class="value" id="cOrder">0</div></div>
+      <div class="stat-card warn"><div class="label"><i class="bi bi-currency-yen"></i> 总收入(元)</div><div class="value" id="cIncome">0</div></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-box"><h4>月度营业额（近6月）</h4><div class="chart" id="chartMonthly"></div></div>
+      <div class="chart-box"><h4>每日订单趋势（近30天）</h4><div class="chart" id="chartDaily"></div></div>
+      <div class="chart-box"><h4>房型订单占比</h4><div class="chart" id="chartRoomType"></div></div>
+      <div class="chart-box"><h4>订单状态分布</h4><div class="chart" id="chartStatus"></div></div>
+      <div class="chart-box"><h4>热门民宿 Top5</h4><div class="chart" id="chartHot"></div></div>
+      <div class="chart-box"><h4>用户增长趋势（近6月）</h4><div class="chart" id="chartUser"></div></div>
+    </div>`;
+  try {
+    const d = await request('/api/stats/overview');
+    document.getElementById('cUser').textContent = d.cards.userCount;
+    document.getElementById('cHome').textContent = d.cards.homestayCount;
+    document.getElementById('cOrder').textContent = d.cards.orderCount;
+    document.getElementById('cIncome').textContent = d.cards.income.toFixed(2);
+    drawCharts(d);
+  } catch(e){}
+}
+
+/* ========== 运营管理员：业务总览 ========== */
+async function renderAdmin() {
+  document.getElementById('root').innerHTML = banner + `
+    <div class="stat-cards">
+      <div class="stat-card"><div class="label"><i class="bi bi-house"></i> 民宿总数</div><div class="value" id="cHome">0</div></div>
+      <div class="stat-card green"><div class="label"><i class="bi bi-receipt"></i> 订单总数</div><div class="value" id="cOrder">0</div></div>
+      <div class="stat-card warn"><div class="label"><i class="bi bi-currency-yen"></i> 营业收入(元)</div><div class="value" id="cIncome">0</div></div>
+      <div class="stat-card blue"><div class="label"><i class="bi bi-people"></i> 注册用户</div><div class="value" id="cUser">0</div></div>
+    </div>
+
+    <div class="card-box">
+      <div class="panel-title"><h3><i class="bi bi-lightning"></i>快捷入口</h3></div>
+      <div class="quick-actions">
+        <a href="homestay.html"><i class="bi bi-house-add"></i><span>新增民宿</span></a>
+        <a href="room.html"><i class="bi bi-door-open"></i><span>房间管理</span></a>
+        <a href="order.html"><i class="bi bi-list-check"></i><span>订单处理</span></a>
+        <a href="comment.html"><i class="bi bi-chat-square-text"></i><span>评价管理</span></a>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-box"><h4>月度营业额（近6月）</h4><div class="chart" id="chartMonthly"></div></div>
+      <div class="chart-box"><h4>订单状态分布</h4><div class="chart" id="chartStatus"></div></div>
+      <div class="chart-box"><h4>房型订单占比</h4><div class="chart" id="chartRoomType"></div></div>
+      <div class="chart-box"><h4>热门民宿 Top5</h4><div class="chart" id="chartHot"></div></div>
+    </div>`;
+  try {
+    const d = await request('/api/stats/overview');
+    document.getElementById('cHome').textContent = d.cards.homestayCount;
+    document.getElementById('cOrder').textContent = d.cards.orderCount;
+    document.getElementById('cIncome').textContent = d.cards.income.toFixed(2);
+    document.getElementById('cUser').textContent = d.cards.userCount;
+    drawAdminCharts(d);
+  } catch(e){}
+}
+
+/* ========== 前台员工：今日工作台 ========== */
+async function renderStaff() {
+  document.getElementById('root').innerHTML = banner + `
+    <div class="stat-cards">
+      <div class="stat-card warn"><div class="label"><i class="bi bi-hourglass-split"></i> 待处理订单</div><div class="value" id="cPending">0</div></div>
+      <div class="stat-card green"><div class="label"><i class="bi bi-box-arrow-in-right"></i> 今日入住</div><div class="value" id="cIn">0</div></div>
+      <div class="stat-card blue"><div class="label"><i class="bi bi-box-arrow-right"></i> 今日离店</div><div class="value" id="cOut">0</div></div>
+      <div class="stat-card"><div class="label"><i class="bi bi-house-check"></i> 当前在住</div><div class="value" id="cInhouse">0</div></div>
+    </div>
+
+    <div class="card-box">
+      <div class="panel-title"><h3><i class="bi bi-lightning"></i>常用操作</h3></div>
+      <div class="quick-actions">
+        <a href="order.html?status=pending"><i class="bi bi-clipboard-check"></i><span>处理待确认</span></a>
+        <a href="order.html"><i class="bi bi-receipt"></i><span>所有订单</span></a>
+        <a href="comment.html"><i class="bi bi-chat-dots"></i><span>查看评价</span></a>
+        <a href="profile.html"><i class="bi bi-person-circle"></i><span>个人中心</span></a>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card-box">
+        <div class="panel-title">
+          <h3><i class="bi bi-bell"></i>待处理订单（最新10条）</h3>
+          <a href="order.html?status=pending">全部 →</a>
+        </div>
+        <table class="mini-table" id="tblPending"></table>
+      </div>
+      <div class="card-box">
+        <div class="panel-title">
+          <h3><i class="bi bi-calendar-event"></i>今日待入住</h3>
+          <a href="order.html">全部 →</a>
+        </div>
+        <table class="mini-table" id="tblToday"></table>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div class="panel-title"><h3><i class="bi bi-bar-chart"></i>近7天订单趋势</h3></div>
+      <div id="chartWeek" style="height:260px;"></div>
+    </div>`;
+  try {
+    const d = await request('/api/stats/staff');
+    document.getElementById('cPending').textContent = d.cards.pending;
+    document.getElementById('cIn').textContent = d.cards.todayIn;
+    document.getElementById('cOut').textContent = d.cards.todayOut;
+    document.getElementById('cInhouse').textContent = d.cards.inhouse;
+
+    document.getElementById('tblPending').innerHTML = `
+      <thead><tr><th>订单号</th><th>民宿/房型</th><th>入住</th><th>金额</th><th>操作</th></tr></thead>
+      <tbody>${d.pendingList.map(o=>`
+        <tr>
+          <td style="font-family:monospace;">${o.order_id.slice(-8)}</td>
+          <td>${o.homestay_name}<br><small style="color:#999;">${o.room_type}</small></td>
+          <td>${o.check_in}</td>
+          <td style="color:#c0392b;">¥${o.total_price}</td>
+          <td><a href="order.html" class="btn btn-sm btn-primary">处理</a></td>
+        </tr>`).join('') || '<tr><td colspan="5" class="empty" style="text-align:center;color:#999;padding:20px;">暂无待处理订单 🎉</td></tr>'}</tbody>`;
+
+    document.getElementById('tblToday').innerHTML = `
+      <thead><tr><th>订单号</th><th>民宿/房型</th><th>联系人</th><th>电话</th></tr></thead>
+      <tbody>${d.todayInList.map(o=>`
+        <tr>
+          <td style="font-family:monospace;">${o.order_id.slice(-8)}</td>
+          <td>${o.homestay_name}<br><small style="color:#999;">${o.room_type}</small></td>
+          <td>${o.contact_name}</td>
+          <td>${o.contact_phone}</td>
+        </tr>`).join('') || '<tr><td colspan="4" class="empty" style="text-align:center;color:#999;padding:20px;">今日无入住</td></tr>'}</tbody>`;
+
+    echarts.init(document.getElementById('chartWeek')).setOption({
+      color:COLOR, grid:{ left:40, right:20, top:20, bottom:30 },
+      tooltip:{ trigger:'axis' },
+      xAxis:{ type:'category', data: d.weekTrend.map(i=>i.d) },
+      yAxis:{ type:'value' },
+      series:[{ type:'line', smooth:true, data: d.weekTrend.map(i=>i.c), areaStyle:{color:'rgba(46,125,87,.15)'}, itemStyle:{color:'#2e7d57'}, lineStyle:{width:2.5}}]
+    });
+  } catch(e){}
+}
+
+/* 通用图表 */
+function drawCharts(d) {
+  echarts.init(document.getElementById('chartMonthly')).setOption({
+    color:COLOR, grid:{ left:50, right:20, top:30, bottom:30 }, tooltip:{ trigger:'axis' },
+    xAxis:{ type:'category', data: d.monthly.map(i=>i.ym) }, yAxis:{ type:'value' },
+    series:[{ type:'line', smooth:true, data: d.monthly.map(i=>i.sum), areaStyle:{color:'rgba(30,58,95,.12)'}, lineStyle:{width:2.5}}]
+  });
+  echarts.init(document.getElementById('chartDaily')).setOption({
+    color:COLOR, grid:{ left:40, right:20, top:30, bottom:40 }, tooltip:{ trigger:'axis' },
+    xAxis:{ type:'category', data: d.daily.map(i=>i.d) }, yAxis:{ type:'value' },
+    series:[{ type:'bar', data: d.daily.map(i=>i.c), itemStyle:{ color:'#2e7d57'}}]
+  });
+  echarts.init(document.getElementById('chartRoomType')).setOption({
+    color:COLOR, tooltip:{trigger:'item'},
+    series:[{ type:'pie', radius:['40%','70%'], data: d.roomType, label:{ fontSize:11 }}]
+  });
+  echarts.init(document.getElementById('chartStatus')).setOption({
+    color:COLOR, tooltip:{trigger:'item'},
+    series:[{ type:'pie', radius:'60%', data: d.statusDist.map(i=>({...i, name: STATUS_NAME[i.name]||i.name})), label:{fontSize:11}}]
+  });
+  echarts.init(document.getElementById('chartHot')).setOption({
+    color:COLOR, grid:{ left:90, right:20, top:20, bottom:30 }, tooltip:{},
+    xAxis:{ type:'value' }, yAxis:{ type:'category', data: d.hot.map(i=>i.name) },
+    series:[{ type:'bar', data: d.hot.map(i=>i.c), itemStyle:{color:'#1e3a5f'}}]
+  });
+  echarts.init(document.getElementById('chartUser')).setOption({
+    color:COLOR, grid:{ left:40, right:20, top:30, bottom:30 }, tooltip:{ trigger:'axis' },
+    xAxis:{ type:'category', data: d.userTrend.map(i=>i.ym) }, yAxis:{ type:'value' },
+    series:[{ type:'line', smooth:true, data: d.userTrend.map(i=>i.c), itemStyle:{color:'#2c5282'}, areaStyle:{ color:'rgba(44,82,130,.15)'}}]
+  });
+}
+function drawAdminCharts(d) {
+  echarts.init(document.getElementById('chartMonthly')).setOption({
+    color:COLOR, grid:{ left:50, right:20, top:30, bottom:30 }, tooltip:{ trigger:'axis' },
+    xAxis:{ type:'category', data: d.monthly.map(i=>i.ym) }, yAxis:{ type:'value' },
+    series:[{ type:'line', smooth:true, data: d.monthly.map(i=>i.sum), areaStyle:{color:'rgba(30,58,95,.12)'}, lineStyle:{width:2.5}}]
+  });
+  echarts.init(document.getElementById('chartStatus')).setOption({
+    color:COLOR, tooltip:{trigger:'item'},
+    series:[{ type:'pie', radius:'60%', data: d.statusDist.map(i=>({...i, name: STATUS_NAME[i.name]||i.name})), label:{fontSize:11}}]
+  });
+  echarts.init(document.getElementById('chartRoomType')).setOption({
+    color:COLOR, tooltip:{trigger:'item'},
+    series:[{ type:'pie', radius:['40%','70%'], data: d.roomType, label:{ fontSize:11 }}]
+  });
+  echarts.init(document.getElementById('chartHot')).setOption({
+    color:COLOR, grid:{ left:90, right:20, top:20, bottom:30 }, tooltip:{},
+    xAxis:{ type:'value' }, yAxis:{ type:'category', data: d.hot.map(i=>i.name) },
+    series:[{ type:'bar', data: d.hot.map(i=>i.c), itemStyle:{color:'#1e3a5f'}}]
+  });
+}
+</script>
+</body>
+</html>

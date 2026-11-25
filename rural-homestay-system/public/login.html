@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>登录 - 乡村民宿旅游信息管理系统</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="auth-page">
+  <div class="auth-wrapper">
+    <div class="auth-brand">
+      <div>
+        <div class="brand-logo">
+          <i class="bi bi-house-heart-fill"></i>
+          <span>乡村民宿</span>
+        </div>
+        <h1 class="brand-title">寻找心中的<br>那一抹乡愁</h1>
+        <p class="brand-subtitle">远离城市喧嚣，走进青山绿水间，体验地道乡村生活，发现更多美好的乡村民宿。</p>
+        <ul class="brand-features">
+          <li><i class="bi bi-check-circle-fill"></i> 严选优质特色乡村民宿</li>
+          <li><i class="bi bi-check-circle-fill"></i> 真实用户评价，放心预订</li>
+          <li><i class="bi bi-check-circle-fill"></i> 在线下单，快速确认</li>
+          <li><i class="bi bi-check-circle-fill"></i> 体验田园生活，回归自然</li>
+        </ul>
+      </div>
+      <div class="brand-footer">© 2025 乡村民宿旅游信息管理系统</div>
+    </div>
+    <div class="auth-form-area">
+      <h2>欢迎回来</h2>
+      <p class="subtitle">请使用您的账号登录</p>
+      <div class="auth-error" id="err"></div>
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label>用户名</label>
+          <div class="input-wrap">
+            <i class="bi bi-person"></i>
+            <input type="text" id="username" placeholder="请输入用户名" required autofocus>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <div class="input-wrap">
+            <i class="bi bi-lock"></i>
+            <input type="password" id="password" placeholder="请输入密码" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">登 录</button>
+      </form>
+      <div class="auth-extra">
+        还没有账号？<a href="register.html">立即注册</a>
+      </div>
+      <div class="switch-link">
+        <a href="/admin/login.html"><i class="bi bi-shield-lock"></i> 管理员登录入口</a>
+      </div>
+    </div>
+  </div>
+  <script src="/js/common.js"></script>
+  <script>
+    document.getElementById('loginForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('err');
+      err.classList.remove('show');
+      try {
+        const data = await request('/api/auth/login', {
+          method: 'POST',
+          body: {
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value
+          }
+        });
+        setToken(data.token);
+        setUser(data.user);
+        toast('登录成功');
+        setTimeout(() => location.href = '/', 600);
+      } catch (e) {
+        err.textContent = e.message || '登录失败';
+        err.classList.add('show');
+      }
+    };
+  </script>
+</body>
+</html>

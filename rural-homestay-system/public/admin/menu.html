@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><title>菜单管理</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar"><div class="logo"><i class="bi bi-house-heart-fill"></i>民宿管理后台</div><ul class="menu"></ul></aside>
+  <div class="admin-main">
+    <header class="admin-header"><div class="breadcrumb">系统管理 / 菜单管理</div><div class="user-area"></div></header>
+    <main class="admin-content">
+      <div class="card-box">
+        <div style="margin-bottom:14px;"><button class="btn btn-success" onclick="openAdd(0)"><i class="bi bi-plus"></i> 新增顶级菜单</button></div>
+        <table class="data-table" id="tbl"></table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-mask" id="modal">
+  <div class="modal-box">
+    <div class="modal-header"><h3 id="mtitle">新增菜单</h3><button class="close" onclick="closeModal('modal')">&times;</button></div>
+    <form id="form">
+      <div class="modal-body">
+        <input type="hidden" id="fId">
+        <div class="form-row"><label>上级菜单</label><select class="form-control" id="fParent"><option value="0">根菜单</option></select></div>
+        <div class="form-row"><label>菜单名称*</label><input class="form-control" id="fName" required></div>
+        <div class="form-row"><label>路径</label><input class="form-control" id="fPath" placeholder="如 homestay.html"></div>
+        <div class="form-row"><label>图标</label><input class="form-control" id="fIcon" placeholder="如 bi-house"></div>
+        <div class="form-row"><label>排序</label><input class="form-control" id="fSort" type="number" value="0"></div>
+        <div class="form-row"><label>是否隐藏</label><select class="form-control" id="fHidden"><option value="0">显示</option><option value="1">隐藏</option></select></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" onclick="closeModal('modal')">取消</button>
+        <button class="btn btn-primary" type="submit">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="js/admin.js"></script>
+<script>
+renderAdminLayout('menu.html');
+let allMenus = [];
+async function load() {
+  const tree = await request('/api/rbac/menus/tree');
+  allMenus = flatten(tree);
+  // 上级菜单选项（仅显示顶级和二级）
+  const opts = ['<option value="0">根菜单</option>'];
+  function walk(list, depth) {
+    list.forEach(n => {
+      opts.push(`<option value="${n.menu_id}">${'　'.repeat(depth)}${n.menu_name}</option>`);
+      if (n.children) walk(n.children, depth+1);
+    });
+  }
+  walk(tree, 0);
+  document.getElementById('fParent').innerHTML = opts.join('');
+
+  const tbl = document.getElementById('tbl');
+  tbl.innerHTML = `
+    <thead><tr><th>菜单名称</th><th>路径</th><th>图标</th><th>排序</th><th>隐藏</th><th>操作</th></tr></thead>
+    <tbody>${renderRows(tree, 0)}</tbody>`;
+}
+function flatten(list) { let r=[]; list.forEach(n=>{ r.push(n); if(n.children)r=r.concat(flatten(n.children));}); return r; }
+function renderRows(list, depth) {
+  return list.map(n => `
+    <tr>
+      <td>${'　'.repeat(depth)}${depth>0?'└ ':''}${n.menu_name}</td>
+      <td>${n.path||''}</td>
+      <td><i class="${n.icon||''}"></i> ${n.icon||''}</td>
+      <td>${n.sort}</td>
+      <td>${n.hidden===1 ? '<span class="tag tag-cancelled">隐藏</span>' : '<span class="tag tag-confirmed">显示</span>'}</td>
+      <td>
+        <button class="btn btn-sm btn-default" onclick="openAdd(${n.menu_id})">添加子菜单</button>
+        <button class="btn btn-sm btn-default" onclick='openEdit(${JSON.stringify(n)})'>编辑</button>
+        <button class="btn btn-sm btn-danger" onclick="del(${n.menu_id})">删除</button>
+      </td>
+    </tr>
+    ${n.children ? renderRows(n.children, depth+1) : ''}
+  `).join('');
+}
+load();
+
+function openAdd(parentId) {
+  document.getElementById('mtitle').textContent = '新增菜单';
+  document.getElementById('form').reset();
+  document.getElementById('fId').value = '';
+  document.getElementById('fParent').value = parentId;
+  openModal('modal');
+}
+function openEdit(r) {
+  document.getElementById('mtitle').textContent = '编辑菜单';
+  document.getElementById('fId').value = r.menu_id;
+  document.getElementById('fParent').value = r.parent_id;
+  document.getElementById('fName').value = r.menu_name;
+  document.getElementById('fPath').value = r.path||'';
+  document.getElementById('fIcon').value = r.icon||'';
+  document.getElementById('fSort').value = r.sort;
+  document.getElementById('fHidden').value = r.hidden;
+  openModal('modal');
+}
+async function del(id) {
+  if (!confirm('确定删除？子菜单也会被删除')) return;
+  await request('/api/rbac/menus/'+id, { method:'DELETE'}); toast('已删除'); load();
+}
+document.getElementById('form').onsubmit = async e => {
+  e.preventDefault();
+  const id = document.getElementById('fId').value;
+  const body = {
+    parent_id: parseInt(document.getElementById('fParent').value),
+    menu_name: document.getElementById('fName').value,
+    path: document.getElementById('fPath').value,
+    icon: document.getElementById('fIcon').value,
+    sort: parseInt(document.getElementById('fSort').value)||0,
+    hidden: parseInt(document.getElementById('fHidden').value),
+    type: 'menu'
+  };
+  try {
+    if (id) await request('/api/rbac/menus/'+id, { method:'PUT', body });
+    else await request('/api/rbac/menus', { method:'POST', body });
+    toast('保存成功'); closeModal('modal'); load();
+  } catch(e){}
+};
+</script>
+</body>
+</html>

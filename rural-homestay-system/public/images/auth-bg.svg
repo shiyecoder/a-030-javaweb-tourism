@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="40%" stop-color="#446e92"/>
+      <stop offset="75%" stop-color="#e8c899"/>
+      <stop offset="100%" stop-color="#f4d8a8"/>
+    </linearGradient>
+    <linearGradient id="mountainBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c4a6b"/>
+      <stop offset="100%" stop-color="#3d5d7e"/>
+    </linearGradient>
+    <linearGradient id="mountainMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f4a3a"/>
+      <stop offset="100%" stop-color="#2e6b50"/>
+    </linearGradient>
+    <linearGradient id="mountainFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a2e"/>
+      <stop offset="100%" stop-color="#26543f"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3e7d50"/>
+      <stop offset="100%" stop-color="#1f4a30"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8c8d8"/>
+      <stop offset="100%" stop-color="#5a8aa8"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffe8b8" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#ffc885" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffc885" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+
+  <!-- 太阳光晕 -->
+  <circle cx="1200" cy="380" r="280" fill="url(#sun)"/>
+  <circle cx="1200" cy="380" r="55" fill="#fff2cc" opacity="0.95"/>
+
+  <!-- 远山 -->
+  <path d="M0,520 L120,460 L260,490 L400,420 L540,470 L680,430 L820,475 L960,440 L1120,470 L1280,430 L1440,475 L1600,455 L1600,650 L0,650 Z" fill="url(#mountainBack)" opacity="0.85"/>
+
+  <!-- 中山 -->
+  <path d="M0,610 L150,540 L320,580 L460,510 L620,560 L780,520 L940,565 L1100,520 L1280,560 L1440,520 L1600,555 L1600,750 L0,750 Z" fill="url(#mountainMid)" opacity="0.92"/>
+
+  <!-- 前山 -->
+  <path d="M0,700 L160,640 L340,690 L500,630 L680,680 L860,640 L1040,685 L1220,640 L1400,675 L1600,640 L1600,820 L0,820 Z" fill="url(#mountainFront)"/>
+
+  <!-- 远处云 -->
+  <ellipse cx="200" cy="180" rx="120" ry="22" fill="#fff" opacity="0.18"/>
+  <ellipse cx="500" cy="140" rx="160" ry="26" fill="#fff" opacity="0.15"/>
+  <ellipse cx="900" cy="190" rx="140" ry="22" fill="#fff" opacity="0.18"/>
+  <ellipse cx="1380" cy="150" rx="180" ry="28" fill="#fff" opacity="0.13"/>
+
+  <!-- 鸟 -->
+  <g stroke="#1a3a2e" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M850,260 q12,-14 24,0 q12,-14 24,0"/>
+    <path d="M970,290 q10,-12 20,0 q10,-12 20,0"/>
+    <path d="M790,310 q8,-10 16,0 q8,-10 16,0"/>
+  </g>
+
+  <!-- 田野 -->
+  <rect x="0" y="780" width="1600" height="220" fill="url(#field)"/>
+
+  <!-- 田垄纹理 -->
+  <g stroke="#1a3a2e" stroke-width="1.5" opacity="0.32">
+    <path d="M0,820 Q800,810 1600,820"/>
+    <path d="M0,860 Q800,850 1600,860"/>
+    <path d="M0,900 Q800,890 1600,900"/>
+    <path d="M0,940 Q800,930 1600,940"/>
+    <path d="M0,980 Q800,970 1600,980"/>
+  </g>
+
+  <!-- 池塘 -->
+  <ellipse cx="280" cy="830" rx="220" ry="32" fill="url(#water)" opacity="0.85"/>
+  <ellipse cx="280" cy="822" rx="160" ry="6" fill="#e8f0f5" opacity="0.45"/>
+
+  <!-- 木屋（民宿）-左 -->
+  <g transform="translate(580,640)">
+    <rect x="0" y="40" width="160" height="80" fill="#8b6f4e"/>
+    <rect x="0" y="40" width="160" height="80" fill="none" stroke="#3d2e1e" stroke-width="2"/>
+    <polygon points="-15,40 80,-15 175,40" fill="#5a3a2a"/>
+    <polygon points="-15,40 80,-15 175,40" fill="none" stroke="#2a1a0a" stroke-width="2"/>
+    <rect x="20" y="65" width="30" height="32" fill="#ffe89a" opacity="0.9"/>
+    <rect x="20" y="65" width="30" height="32" fill="none" stroke="#3d2e1e" stroke-width="1.5"/>
+    <line x1="35" y1="65" x2="35" y2="97" stroke="#3d2e1e" stroke-width="1.5"/>
+    <line x1="20" y1="81" x2="50" y2="81" stroke="#3d2e1e" stroke-width="1.5"/>
+    <rect x="105" y="65" width="30" height="32" fill="#ffe89a" opacity="0.9"/>
+    <rect x="105" y="65" width="30" height="32" fill="none" stroke="#3d2e1e" stroke-width="1.5"/>
+    <line x1="120" y1="65" x2="120" y2="97" stroke="#3d2e1e" stroke-width="1.5"/>
+    <line x1="105" y1="81" x2="135" y2="81" stroke="#3d2e1e" stroke-width="1.5"/>
+    <rect x="65" y="80" width="30" height="40" fill="#3d2e1e"/>
+    <rect x="115" y="0" width="14" height="30" fill="#5a3a2a"/>
+  </g>
+
+  <!-- 木屋（民宿）-中 大 -->
+  <g transform="translate(820,580)">
+    <rect x="0" y="60" width="220" height="120" fill="#a08366"/>
+    <rect x="0" y="60" width="220" height="120" fill="none" stroke="#3d2e1e" stroke-width="2.5"/>
+    <polygon points="-20,60 110,-25 240,60" fill="#6b4a35"/>
+    <polygon points="-20,60 110,-25 240,60" fill="none" stroke="#2a1a0a" stroke-width="2.5"/>
+    <rect x="20" y="90" width="42" height="48" fill="#ffe89a" opacity="0.95"/>
+    <rect x="20" y="90" width="42" height="48" fill="none" stroke="#3d2e1e" stroke-width="2"/>
+    <line x1="41" y1="90" x2="41" y2="138" stroke="#3d2e1e" stroke-width="2"/>
+    <line x1="20" y1="114" x2="62" y2="114" stroke="#3d2e1e" stroke-width="2"/>
+    <rect x="158" y="90" width="42" height="48" fill="#ffe89a" opacity="0.95"/>
+    <rect x="158" y="90" width="42" height="48" fill="none" stroke="#3d2e1e" stroke-width="2"/>
+    <line x1="179" y1="90" x2="179" y2="138" stroke="#3d2e1e" stroke-width="2"/>
+    <line x1="158" y1="114" x2="200" y2="114" stroke="#3d2e1e" stroke-width="2"/>
+    <rect x="90" y="115" width="40" height="65" fill="#3d2e1e"/>
+    <rect x="92" y="117" width="36" height="60" fill="#5a3a2a"/>
+    <circle cx="122" cy="148" r="2" fill="#ffd166"/>
+    <rect x="160" y="0" width="18" height="40" fill="#5a3a2a"/>
+    <ellipse cx="169" cy="-5" rx="12" ry="8" fill="#cfd8dc" opacity="0.55"/>
+  </g>
+
+  <!-- 木屋（民宿）-右 -->
+  <g transform="translate(1080,650)">
+    <rect x="0" y="40" width="140" height="70" fill="#8b6f4e"/>
+    <rect x="0" y="40" width="140" height="70" fill="none" stroke="#3d2e1e" stroke-width="2"/>
+    <polygon points="-12,40 70,-12 152,40" fill="#5a3a2a"/>
+    <polygon points="-12,40 70,-12 152,40" fill="none" stroke="#2a1a0a" stroke-width="2"/>
+    <rect x="22" y="62" width="26" height="28" fill="#ffe89a" opacity="0.9"/>
+    <rect x="22" y="62" width="26" height="28" fill="none" stroke="#3d2e1e" stroke-width="1.5"/>
+    <rect x="92" y="62" width="26" height="28" fill="#ffe89a" opacity="0.9"/>
+    <rect x="92" y="62" width="26" height="28" fill="none" stroke="#3d2e1e" stroke-width="1.5"/>
+    <rect x="58" y="78" width="24" height="32" fill="#3d2e1e"/>
+  </g>
+
+  <!-- 树 -->
+  <g>
+    <ellipse cx="120" cy="710" rx="35" ry="48" fill="#1a3a2e"/>
+    <rect x="116" y="725" width="8" height="40" fill="#3d2e1e"/>
+
+    <ellipse cx="450" cy="720" rx="42" ry="55" fill="#214a36"/>
+    <rect x="446" y="735" width="9" height="48" fill="#3d2e1e"/>
+
+    <ellipse cx="780" cy="745" rx="32" ry="42" fill="#1a3a2e"/>
+    <rect x="776" y="755" width="8" height="40" fill="#3d2e1e"/>
+
+    <ellipse cx="1330" cy="715" rx="48" ry="60" fill="#214a36"/>
+    <rect x="1325" y="735" width="10" height="50" fill="#3d2e1e"/>
+
+    <ellipse cx="1500" cy="730" rx="38" ry="50" fill="#1a3a2e"/>
+    <rect x="1496" y="745" width="8" height="42" fill="#3d2e1e"/>
+  </g>
+
+  <!-- 田间小路 -->
+  <path d="M700,1000 Q780,900 760,820 Q740,760 800,720" stroke="#c9a878" stroke-width="22" fill="none" opacity="0.75" stroke-linecap="round"/>
+
+  <!-- 灯笼装饰 -->
+  <g transform="translate(900,640)">
+    <line x1="0" y1="0" x2="60" y2="0" stroke="#5a3a2a" stroke-width="2"/>
+    <ellipse cx="15" cy="14" rx="8" ry="10" fill="#e85a4a"/>
+    <ellipse cx="45" cy="14" rx="8" ry="10" fill="#e85a4a"/>
+  </g>
+
+  <!-- 朦胧雾 -->
+  <rect x="0" y="640" width="1600" height="80" fill="#fff" opacity="0.06"/>
+
+  <!-- 暗角效果 -->
+  <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.45"/>
+  </radialGradient>
+  <rect width="1600" height="1000" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>乡村民宿 - 寻找心中的诗意田园</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/css/portal.css">
+</head>
+<body class="portal">
+<header class="portal-header">
+  <div class="portal-container">
+    <a href="/" class="brand"><i class="bi bi-house-heart-fill"></i>乡村民宿</a>
+    <nav>
+      <a href="/" class="active">首页</a>
+      <a href="/homestay-list.html">发现民宿</a>
+      <a href="/my-order.html">我的订单</a>
+      <a href="/profile.html">个人中心</a>
+    </nav>
+    <div class="user-area"></div>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="portal-container">
+    <div class="hero-inner">
+      <h1>寻找心中的<br><span>那一抹乡愁</span></h1>
+      <p class="lead">远离城市的喧嚣，走进青山绿水间的特色民宿，体验地道乡村生活，让旅程有温度、让记忆有故事。</p>
+      <form class="search-card" id="searchForm">
+        <div class="field">
+          <i class="bi bi-search"></i>
+          <input type="text" name="keyword" placeholder="输入民宿名称">
+        </div>
+        <div class="field">
+          <i class="bi bi-geo-alt"></i>
+          <input type="text" name="address" placeholder="想去的目的地">
+        </div>
+        <button type="submit"><i class="bi bi-compass"></i> 立即搜索</button>
+      </form>
+      <div class="quick-tags">
+        <span style="opacity:.85; font-size:13px;">热门：</span>
+        <a href="/homestay-list.html?address=南京">南京</a>
+        <a href="/homestay-list.html?address=苏州">苏州</a>
+        <a href="/homestay-list.html?address=杭州">杭州</a>
+        <a href="/homestay-list.html?address=黄山">黄山</a>
+        <a href="/homestay-list.html?address=长白山">长白山</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 核心特色 ===== -->
+<section class="section">
+  <div class="portal-container">
+    <div class="section-title">
+      <div class="eyebrow">Why Choose Us</div>
+      <h2>为什么选择我们</h2>
+      <p>用心打磨每一处细节，让乡村住宿不只是一夜安眠，更是一段值得珍藏的旅程</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon"><i class="bi bi-house-check"></i></div>
+        <h3>严选优质民宿</h3>
+        <p>每一家民宿均经过实地考察，环境与服务有保障</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon"><i class="bi bi-shield-check"></i></div>
+        <h3>真实用户评价</h3>
+        <p>来自入住客人的真实反馈，让选择更有依据</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon"><i class="bi bi-lightning-charge"></i></div>
+        <h3>极速预订确认</h3>
+        <p>在线下单即时响应，节省您的宝贵时间</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon"><i class="bi bi-headset"></i></div>
+        <h3>贴心售后服务</h3>
+        <p>专业客服全程跟进，让旅途无忧</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 精选民宿 ===== -->
+<section class="section alt">
+  <div class="portal-container">
+    <div class="section-title">
+      <div class="eyebrow">Featured Stays</div>
+      <h2>精选民宿推荐</h2>
+      <p>热门高分民宿，每一家都值得专程而来</p>
+    </div>
+    <div class="homestay-grid" id="recommend"></div>
+    <div style="text-align:center; margin-top:40px;">
+      <a href="/homestay-list.html" class="portal-btn portal-btn-default" style="padding:12px 32px;">查看全部民宿 <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 热门目的地 ===== -->
+<section class="section">
+  <div class="portal-container">
+    <div class="section-title">
+      <div class="eyebrow">Destinations</div>
+      <h2>热门旅行目的地</h2>
+      <p>跟随四季的脚步，发现祖国乡村的诗意之美</p>
+    </div>
+    <div class="destination-grid">
+      <a class="dest-card" style="background:linear-gradient(135deg,#1e3a5f,#2c5282);" href="/homestay-list.html?address=江南"><div class="info"><h3>江南水乡</h3><span>小桥流水，粉墙黛瓦</span></div></a>
+      <a class="dest-card" style="background:linear-gradient(135deg,#2e7d57,#3fa372);" href="/homestay-list.html?address=黄山"><div class="info"><h3>徽州古韵</h3><span>云海日出，徽派建筑</span></div></a>
+      <a class="dest-card" style="background:linear-gradient(135deg,#c9a66b,#a4844c);" href="/homestay-list.html?address=海"><div class="info"><h3>海岛假期</h3><span>面朝大海，春暖花开</span></div></a>
+      <a class="dest-card" style="background:linear-gradient(135deg,#5a4a3a,#8b6f4e);" href="/homestay-list.html?address=长白山"><div class="info"><h3>北国雪域</h3><span>滑雪温泉，林海雪原</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 用户口碑 ===== -->
+<section class="section alt">
+  <div class="portal-container">
+    <div class="section-title">
+      <div class="eyebrow">Stories</div>
+      <h2>用户的真实故事</h2>
+      <p>来自上千位入住客人的旅途回响</p>
+    </div>
+    <div class="review-grid" id="reviews"></div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-banner" id="ctaSection">
+  <div class="portal-container">
+    <h2 id="ctaTitle">开启您的乡村慢生活</h2>
+    <p id="ctaDesc">加入我们，发现更多精彩，享受会员专属优惠</p>
+    <a id="ctaBtn" href="/register.html" class="btn-cta">免费注册</a>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="portal-footer">
+  <div class="portal-container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand"><i class="bi bi-house-heart-fill"></i>乡村民宿</div>
+        <p class="about">让每段旅程都有温度。我们致力于为旅行者提供精选乡村民宿，让您体验最纯粹的田园生活。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="/">首页</a></li>
+          <li><a href="/homestay-list.html">民宿列表</a></li>
+          <li><a href="/my-order.html">我的订单</a></li>
+          <li><a href="/profile.html">个人中心</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门目的地</h4>
+        <ul>
+          <li><a href="/homestay-list.html?address=南京">南京</a></li>
+          <li><a href="/homestay-list.html?address=苏州">苏州</a></li>
+          <li><a href="/homestay-list.html?address=杭州">杭州</a></li>
+          <li><a href="/homestay-list.html?address=黄山">黄山</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li><i class="bi bi-telephone"></i> 400-888-8888</li>
+          <li><i class="bi bi-envelope"></i> hello@cunminsu.com</li>
+          <li><i class="bi bi-geo-alt"></i> 中国 · 南京</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2025 乡村民宿旅游信息管理系统 · 让每段旅程都有温度</div>
+  </div>
+</footer>
+
+<script src="/js/common.js"></script>
+<script src="/js/portal.js"></script>
+<script>
+renderPortalNav('home');
+
+// 已登录用户展示欢迎区，游客展示注册CTA
+const _u = getUser();
+if (_u) {
+  document.getElementById('ctaTitle').textContent = `欢迎回来，${_u.real_name || _u.username}`;
+  document.getElementById('ctaDesc').textContent = '乡村的静谧正在等你，马上预订下次旅行吧';
+  const btn = document.getElementById('ctaBtn');
+  btn.textContent = '去发现民宿';
+  btn.href = '/homestay-list.html';
+}
+
+async function loadRecommend() {
+  try {
+    const data = await request('/api/homestays?page=1&size=8&sortBy=score');
+    document.getElementById('recommend').innerHTML = data.list.map(h => `
+      <div class="homestay-card" onclick="location.href='/homestay-detail.html?id=${h.homestay_id}'">
+        <div class="cover-wrap">
+          <img class="cover" src="${h.pic_url || '/images/placeholder.svg'}" onerror="this.src='/images/placeholder.svg'">
+          ${h.score >= 4.7 ? '<span class="badge"><i class="bi bi-star-fill"></i> 高分推荐</span>' : ''}
+        </div>
+        <div class="body">
+          <h3>${h.name}</h3>
+          <div class="meta"><i class="bi bi-geo-alt"></i> ${h.address}</div>
+          <div class="footer">
+            <span class="price">¥${h.min_price || '--'}<small>起/晚</small></span>
+            <span class="score"><i class="bi bi-star-fill"></i> ${h.score}</span>
+          </div>
+        </div>
+      </div>
+    `).join('') || '<div class="empty">暂无数据</div>';
+  } catch(e){}
+}
+
+async function loadReviews() {
+  try {
+    const data = await request('/api/comments?page=1&size=3');
+    const COLORS = ['#2e7d57','#1e3a5f','#c9a66b'];
+    document.getElementById('reviews').innerHTML = (data.list || []).slice(0,3).map((c,i) => `
+      <div class="review-card">
+        <div class="stars">${'★'.repeat(c.score)}${'☆'.repeat(5-c.score)}</div>
+        <div class="text">${c.content || '一次美好的旅行体验'}</div>
+        <div class="author">
+          <div style="width:40px;height:40px;border-radius:50%;background:${COLORS[i%3]};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;">${(c.real_name||c.username||'U').charAt(0)}</div>
+          <div>
+            <div class="name">${c.real_name || c.username}</div>
+            <div class="from">入住「${c.homestay_name}」</div>
+          </div>
+        </div>
+      </div>
+    `).join('') || '<div class="empty">暂无评价</div>';
+  } catch(e){}
+}
+
+loadRecommend();
+loadReviews();
+
+document.getElementById('searchForm').onsubmit = (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const params = new URLSearchParams();
+  if (fd.get('keyword')) params.set('keyword', fd.get('keyword'));
+  if (fd.get('address')) params.set('address', fd.get('address'));
+  location.href = '/homestay-list.html?' + params.toString();
+};
+</script>
+</body>
+</html>

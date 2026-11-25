@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>个人中心 - 乡村民宿</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/css/portal.css">
+<style>
+.profile-form .row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.profile-form .form-row { margin-bottom:18px; }
+.profile-form label { display:block; margin-bottom:6px; color: var(--portal-text); font-size:14px; font-weight:500; }
+.profile-form .form-control { width:100%; padding:11px 14px; border:1px solid var(--portal-border); border-radius:6px; font-size:14px; outline:none; box-sizing:border-box; }
+.profile-form .form-control:focus { border-color: var(--portal-primary); }
+.profile-form .form-control:disabled { background: var(--portal-bg-soft); color: var(--portal-text-light); }
+@media(max-width:600px){ .profile-form .row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="portal">
+<header class="portal-header">
+  <div class="portal-container">
+    <a href="/" class="brand"><i class="bi bi-house-heart-fill"></i>乡村民宿</a>
+    <nav>
+      <a href="/">首页</a>
+      <a href="/homestay-list.html">发现民宿</a>
+      <a href="/my-order.html">我的订单</a>
+      <a href="/profile.html">个人中心</a>
+    </nav>
+    <div class="user-area"></div>
+  </div>
+</header>
+
+<section style="background: linear-gradient(135deg,#1e3a5f 0%, #2e7d57 100%); color:#fff; padding: 50px 0;">
+  <div class="portal-container">
+    <h1 style="margin:0 0 8px; font-size:28px;">个人中心</h1>
+    <p style="margin:0; opacity:.85; font-size:14px;">管理您的资料与账号安全</p>
+  </div>
+</section>
+
+<div class="portal-container" style="padding:30px 20px 60px;">
+  <div class="account-layout">
+    <aside class="account-side">
+      <div class="me">
+        <img id="meAvatar" src="/images/default-avatar.svg">
+        <div class="name" id="meName">--</div>
+        <div class="role">乡村民宿 · 会员</div>
+      </div>
+      <div class="nav-list">
+        <a href="/profile.html" class="active"><i class="bi bi-person"></i> 个人资料</a>
+        <a href="/my-order.html"><i class="bi bi-receipt"></i> 我的订单</a>
+        <a href="javascript:logout()"><i class="bi bi-box-arrow-right"></i> 退出登录</a>
+      </div>
+    </aside>
+
+    <main>
+      <div class="portal-panel">
+        <h2 class="title">头像</h2>
+        <div style="display:flex; align-items:center; gap:24px;">
+          <div id="avatarBox"></div>
+          <div style="color:var(--portal-text-light); font-size:13px; line-height:1.8;">
+            支持 JPG / PNG 格式<br>
+            建议尺寸 200×200，文件 ≤ 2MB<br>
+            <span style="color:var(--portal-primary);">点击图片即可更换</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portal-panel">
+        <h2 class="title">基本资料</h2>
+        <form class="profile-form" id="infoForm">
+          <div class="row">
+            <div class="form-row"><label>用户名</label><input name="username" class="form-control" disabled></div>
+            <div class="form-row"><label>真实姓名</label><input name="real_name" class="form-control"></div>
+          </div>
+          <div class="row">
+            <div class="form-row"><label>手机号</label><input name="phone" class="form-control"></div>
+            <div class="form-row"><label>邮箱</label><input name="email" type="email" class="form-control"></div>
+          </div>
+          <div class="row">
+            <div class="form-row">
+              <label>性别</label>
+              <select name="gender" class="form-control">
+                <option value="">未填写</option>
+                <option value="male">男</option>
+                <option value="female">女</option>
+              </select>
+            </div>
+            <div class="form-row"><label>注册时间</label><input id="regAt" class="form-control" disabled></div>
+          </div>
+          <button class="portal-btn portal-btn-primary" type="submit"><i class="bi bi-check-lg"></i> 保存修改</button>
+        </form>
+      </div>
+
+      <div class="portal-panel">
+        <h2 class="title">修改密码</h2>
+        <form class="profile-form" id="pwdForm">
+          <div class="row">
+            <div class="form-row"><label>当前密码</label><input name="oldPassword" type="password" class="form-control" required></div>
+            <div class="form-row"><label>新密码</label><input name="newPassword" type="password" class="form-control" minlength="6" required></div>
+          </div>
+          <button class="portal-btn portal-btn-warm" type="submit"><i class="bi bi-shield-lock"></i> 修改密码</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer class="portal-footer">
+  <div class="portal-container">
+    <div class="copyright" style="border:none; padding-top:30px;">© 2025 乡村民宿旅游信息管理系统 · 让每段旅程都有温度</div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/portal.js"></script>
+<script>
+requireLogin();
+renderPortalNav('profile');
+
+async function loadMe() {
+  try {
+    const u = await request('/api/auth/me');
+    setUser(u);
+    document.getElementById('meName').textContent = u.real_name || u.username;
+    if (u.avatar) {
+      document.getElementById('meAvatar').src = u.avatar;
+      const navA = document.getElementById('navAvatar'); if (navA) navA.src = u.avatar;
+    }
+    const f = document.getElementById('infoForm');
+    f.username.value = u.username || '';
+    f.real_name.value = u.real_name || '';
+    f.phone.value = u.phone || '';
+    f.email.value = u.email || '';
+    f.gender.value = u.gender || '';
+    document.getElementById('regAt').value = formatDate(u.created_at);
+
+    mountUploader('#avatarBox', { type:'avatar', value: u.avatar || '', onChange: async url => {
+      try {
+        await request('/api/profile', { method:'PUT', body: { avatar: url } });
+        document.getElementById('meAvatar').src = url;
+        const navA = document.getElementById('navAvatar'); if (navA) navA.src = url;
+        const newU = { ...u, avatar: url }; setUser(newU);
+        toast('头像已更新','success');
+      } catch(e){ toast(e.message||'保存失败','error'); }
+    }});
+  } catch(e){ toast('加载失败','error'); }
+}
+loadMe();
+
+document.getElementById('infoForm').onsubmit = async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const body = Object.fromEntries(fd.entries());
+  delete body.username;
+  try {
+    await request('/api/profile', { method:'PUT', body });
+    toast('保存成功','success');
+    loadMe();
+  } catch(err){ toast(err.message||'保存失败','error'); }
+};
+
+document.getElementById('pwdForm').onsubmit = async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const body = Object.fromEntries(fd.entries());
+  try {
+    await request('/api/profile/password', { method:'PUT', body });
+    toast('密码修改成功，请重新登录','success');
+    setTimeout(()=>logout(), 1200);
+  } catch(err){ toast(err.message||'修改失败','error'); }
+};
+</script>
+</body>
+</html>
